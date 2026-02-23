@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reham Younes - Data-Driven Operations Expert</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1E1D40;
+            background-color: #FFFFFF;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #1E1D40;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: #FFFFFF;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #666DF2;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1E1D40 0%, #666DF2 100%);
+            color: #FFFFFF;
+            padding: 120px 2rem 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero .usp {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            background-color: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-info a {
+            color: #FFFFFF;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s;
+        }
+
+        .contact-info a:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section */
+        section {
+            padding: 80px 2rem;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #1E1D40;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #666DF2;
+        }
+
+        /* About Section */
+        .about {
+            background-color: #f8f9fa;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background-color: #FFFFFF;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(102, 109, 242, 0.2);
+        }
+
+        .skill-card h3 {
+            color: #666DF2;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card ul {
+            list-style: none;
+        }
+
+        .skill-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .skill-card li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #666DF2;
+            font-weight: bold;
+        }
+
+        /* Experience */
+        .experience-item {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: #FFFFFF;
+            border-left: 4px solid #666DF2;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .experience-item h3 {
+            color: #1E1D40;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-item .company {
+            color: #666DF2;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-item .duration {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .experience-item ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .experience-item li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .experience-item li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #666DF2;
+            font-weight: bold;
+        }
+
+        /* Projects */
+        .projects {
+            background-color: #f8f9fa;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: #FFFFFF;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #666DF2;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(102, 109, 242, 0.2);
+        }
+
+        .project-card h3 {
+            color: #1E1D40;
+            margin-bottom: 1rem;
+        }
+
+        .project-placeholder {
+            color: #666DF2;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: #666;
+            text-align: center;
+        }
+
+        /* Education */
+        .education-item {
+            background-color: #FFFFFF;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .education-item h3 {
+            color: #666DF2;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-item p {
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1E1D40;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav .container {
+                flex-direction: column;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Reham Younes</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Reham Younes</h1>
+        <p class="subtitle">Data-Driven Operations Expert | Finance & Visa Processing Specialist</p>
+        <div class="usp">
+            I am a data-driven operations expert, uniquely positioned by my background in finance and end-to-end visa processing management to translate complex operational data into strategic insights that drive efficiency and compliance. I specialize in utilizing tools like Power BI and advanced Excel to streamline workflows and provide clear, actionable reporting for operational excellence.
+        </div>
+        <div class="contact-info">
+            <a href="mailto:reham.ramadan@hotmail.com">📧 reham.ramadan@hotmail.com</a>
+            <a href="tel:+201228127660">📱 +20 1228127660</a>
+            <a href="https://www.linkedin.com/in/reham-younes" target="_blank">💼 LinkedIn</a>
+            <span>📍 Cairo, Egypt</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.1rem; line-height: 1.8;">
+                With a strong foundation in finance and extensive experience in customer service and operations management, I bring a unique blend of analytical skills and practical expertise. My journey spans from telesales to senior visa processing specialist, where I've consistently delivered operational excellence. I'm passionate about leveraging data analysis tools like Power BI and Excel to drive informed decision-making and continuous improvement.
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2>Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Technical Skills</h3>
+                    <ul>
+                        <li>Data Analysis (Excel & Power BI)</li>
+                        <li>MS Office Suite</li>
+                        <li>ERP Systems</li>
+                        <li>CRM & Oracle</li>
+                        <li>Visa Management Software (Virgo)</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Professional Skills</h3>
+                    <ul>
+                        <li>Operations Management</li>
+                        <li>Quality Control & KPIs</li>
+                        <li>Customer Service Excellence</li>
+                        <li>Team Leadership & Training</li>
+                        <li>Reporting & Analytics</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Languages</h3>
+                    <ul>
+                        <li>Arabic (Native)</li>
+                        <li>English (Very Good Command)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2>Professional Experience</h2>
+            
+            <div class="experience-item">
+                <h3>Senior Visa Processing Specialist</h3>
+                <div class="company">Jobs Global Co.</div>
+                <div class="duration">August 2024 - Present</div>
+                <ul>
+                    <li>Ensure all necessary documents are accurate, complete, and submitted on time</li>
+                    <li>Prepare needed documents for visa submission to embassies or consulates such as KSA and UAE</li>
+                    <li>Liaise with applicants and other departments to provide updates, resolve issues, and ensure smooth processing</li>
+                    <li>Stay up-to-date with changing visa regulations and ensure applications meet requirements</li>
+                    <li>Accurately enter applicant data into ERP system and maintain up-to-date records</li>
+                    <li>Provide exceptional customer service, responding to inquiries and resolving issues professionally</li>
+                    <li>Handle software systems related to visa management such as Virgo application for Net paper issue</li>
+                    <li>Book medical examination appointments using Wafid website</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Senior Officer - Operations</h3>
+                <div class="company">World Aviation Services - BLS International</div>
+                <div class="duration">April 2021 - October 2023</div>
+                <ul>
+                    <li>Handling applicants</li>
+                    <li>Cash handling</li>
+                    <li>Conducting reports</li>
+                    <li>Updated to and following company's policy</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Senior Officer (Acting as Deputy Manager) - Operations</h3>
+                <div class="company">VFS Global</div>
+                <div class="duration">May 2019 - October 2020</div>
+                <ul>
+                    <li>Managing and assuring all activities and tasks related to support functions, SOPs reporting, and quality standards</li>
+                    <li>Monitoring adherence to all communicated SLAs</li>
+                    <li>Ensure activities, tasks, and reports are accurate, efficient, and timely</li>
+                    <li>Contribute towards achievement of company's strategic and operational objectives</li>
+                    <li>Perform quality controls and monitor department performance and KPIs</li>
+                    <li>Recruit, train, supervise, and appraise employees</li>
+                    <li>Cater to regional heads and country managers' concerns</li>
+                    <li>Communicate all business updates to regional heads and country managers</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Operation Officer</h3>
+                <div class="company">VFS Global</div>
+                <div class="duration">April 2017 - May 2019</div>
+                <ul>
+                    <li>Handle and resolve customer complaints</li>
+                    <li>Keep up to date on services, policies, and procedures</li>
+                    <li>Research required information using available resources</li>
+                    <li>Maintain data protection and confidentiality for both staff and customers</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Telesales Representative (Acting as Team Leader)</h3>
+                <div class="company">Raya Contact Center (RCC)</div>
+                <div class="duration">August 2012 - April 2015</div>
+                <ul>
+                    <li>American Chamber of Commerce in Egypt project</li>
+                    <li>Provided companies with AmCham membership information</li>
+                    <li>Followed up to check if companies were interested to join using Oracle system</li>
+                    <li>Helped prospect members in preparing membership documents</li>
+                    <li>Co-trainer responsible for training new agents on product knowledge</li>
+                    <li>Submitted crystal reports and other reports</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <h3>Account Advisor</h3>
+                <div class="company">Raya Contact Center (RCC)</div>
+                <div class="duration">January 2010 - October 2011</div>
+                <ul>
+                    <li>KIA Motors project</li>
+                    <li>Handled customer inquiries for car prices and features</li>
+                    <li>Made car fixing and maintenance appointments</li>
+                    <li>Handled complaints and road assistance inquiries</li>
+                    <li>Co-trainer working on CRM, Oracle, and BackLog applications</li>
+                    <li>Passed COPC (Customer Operations Performance Center) certificate for 6 years release 0.3, 0.4, 0.5</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-placeholder">📊</div>
+                    <h3>Project 1</h3>
+                    <p>Coming Soon</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-placeholder">📈</div>
+                    <h3>Project 2</h3>
+                    <p>Coming Soon</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-placeholder">💼</div>
+                    <h3>Project 3</h3>
+                    <p>Coming Soon</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-placeholder">🎯</div>
+                    <h3>Project 4</h3>
+                    <p>Coming Soon</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2>Education & Certifications</h2>
+            
+            <div class="education-item">
+                <h3>BSc in Accounting</h3>
+                <p>Faculty of Commerce, Ain Shams University (2004-2008)</p>
+            </div>
+
+            <div class="education-item">
+                <h3>Professional Development</h3>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="padding: 0.5rem 0;">📊 Certificate of Data Analysis using Excel & Power BI (IMP)</li>
+                    <li style="padding: 0.5rem 0;">🌐 FTTC (Foreign Trading Training Center) Scholarship - Export Skills</li>
+                    <li style="padding: 0.5rem 0;">📈 Certificate of Achievement in Sales and Marketing - School of Business Education (SCE) AUC</li>
+                    <li style="padding: 0.5rem 0;">💻 EDUEgypt courses with ITI</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Reham Younes. All rights reserved.</p>
+        <p style="margin-top: 1rem;">
+            <a href="mailto:reham.ramadan@hotmail.com" style="color: #666DF2; text-decoration: none;">reham.ramadan@hotmail.com</a> | 
+            <a href="https://www.linkedin.com/in/reham-younes" target="_blank" style="color: #666DF2; text-decoration: none;">LinkedIn</a>
+        </p>
+    </footer>
+</body>
+</html>
